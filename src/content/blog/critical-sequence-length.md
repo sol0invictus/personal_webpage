@@ -3,13 +3,12 @@ title: "The Critical Sequence Length"
 description: "Why doubling the sequence length and halving the batch stops working past a few thousand tokens: gradient noise in LLM pre-training has a floor set by the documents, and the length where it kicks in can be measured."
 date: 2026-12-02
 tags: [llm-pre-training, gradient-noise, batch-size, optimization, experiments]
-# Add the arXiv abstract page here once the preprint is posted, e.g.
-#   - { label: Paper (arXiv), href: "https://arxiv.org/abs/XXXX.XXXXX" }
 links:
+  - { label: Paper (arXiv), href: "https://arxiv.org/abs/2612.03183" }
   - { label: Code, href: "https://github.com/sol0invictus/nanoScaling/tree/main/experiments/sequence_scaling" }
 ---
 
-*A short summary of my paper, "Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction", on how sequence length, batch size and document structure shape gradient noise in LLM pre-training.*
+*A short summary of my paper, [Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction](https://arxiv.org/abs/2612.03183), on how sequence length, batch size and document structure shape gradient noise in LLM pre-training.*
 
 ## The rule of thumb
 
@@ -94,7 +93,7 @@ Take a 1B model tuned at $S = 1024$ and $B = 512$, with $S^*_{\mathrm{adam}} \ap
 4. Past $S^*_{\mathrm{adam}}$, keep the batch where it is.
 5. Measure again whenever the data mix changes, for example at annealing or long-context extension.
 
-These results have limits. The models reach 1B parameters, with one architecture family, AdamW and a cosine schedule. I used two single-source corpora, not a real pre-training mix. Most runs use one seed, and I haven't yet tested the batch rule end to end in a full training run. The full paper has the derivation, the fit details and the robustness checks. The code is on [GitHub](https://github.com/sol0invictus/nanoScaling/tree/main/experiments/sequence_scaling).
+These results have limits. The models reach 1B parameters, with one architecture family, AdamW and a cosine schedule. I used two single-source corpora, not a real pre-training mix. Most runs use one seed, and I haven't yet tested the batch rule end to end in a full training run. The [full paper](https://arxiv.org/abs/2612.03183) has the derivation, the fit details and the robustness checks. The code is on [GitHub](https://github.com/sol0invictus/nanoScaling/tree/main/experiments/sequence_scaling).
 
 ## Citation
 
@@ -104,6 +103,9 @@ These results have limits. The models reach 1B parameters, with one architecture
             Bounds Gradient-Noise Reduction},
   author = {Guha, Sunny},
   year   = {2026},
-  note   = {Preprint}
+  eprint = {2612.03183},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2612.03183}
 }
 ```
